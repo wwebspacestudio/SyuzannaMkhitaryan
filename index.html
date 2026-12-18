@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Մանկաբույժ Դոկտոր [Անուն Ազգանուն] - Ուիգմոր կանանց և երեխաների հիվանդանոց">
-    <title>Մանկաբույժ Դոկտոր [Սյուզաննա Ժորայի Մխիթարյան] | Ուիգմոր Կլինիկա</title>
+    <meta name="description" content="Մանկաբույժ Սյուզաննա Մխիթարյան - Ուիգմոր կանանց և երեխաների հիվանդանոց">
+    <title>Սյուզաննա Մխիթարյան | Մանկաբույժ | Ուիգմոր Կլինիկա</title>
     <style>
         :root {
             --primary-color: #0056b3;
@@ -14,398 +14,334 @@
             --bg-light: #f9fbfd;
             --white: #ffffff;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: var(--text-color);
             background-color: var(--bg-light);
         }
-
-        /* Header & Navigation */
         header {
             background-color: var(--white);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            position: sticky; top: 0; z-index: 1000;
         }
-
         nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem; flex-wrap: wrap; gap: 1rem;
         }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-decoration: none;
+        .logo { font-size: 1.4rem; font-weight: bold; color: var(--primary-color); text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .lang-switch {
+            padding: 6px 12px; border: 1px solid var(--primary-color);
+            border-radius: 5px; background: var(--white); color: var(--primary-color);
+            font-weight: bold; cursor: pointer; outline: none;
         }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Hero Section */
         .hero {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--white);
-            text-align: center;
-            padding: 5rem 2rem;
+            color: var(--white); padding: 4rem 2rem;
         }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+        .hero-container {
+            max-width: 1000px; margin: 0 auto;
+            display: flex; align-items: center; gap: 3rem; flex-wrap: wrap;
         }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+        .hero-text p { font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95; }
+        .hero-image { flex: 0 0 300px; text-align: center; }
+        .hero-image img {
+            width: 280px; height: 280px; object-fit: cover;
+            border-radius: 50%; border: 5px solid var(--white);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
         }
-
         .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: var(--white);
-            padding: 14px 32px;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.1rem;
+            display: inline-block; background-color: var(--accent-color); color: var(--white);
+            padding: 12px 28px; text-decoration: none; border-radius: 50px; font-weight: bold;
             transition: transform 0.2s, background-color 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-right: 10px; margin-bottom: 10px;
         }
-
-        .btn:hover {
-            background-color: #e68900;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--white);
-            margin-left: 1rem;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--primary-color);
-        }
-
-        /* Sections General */
-        section {
-            max-width: 1000px;
-            margin: 4rem auto;
-            padding: 0 2rem;
-        }
-
-        h2 {
-            color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
+        .btn:hover { background-color: #e68900; transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--white); }
+        .btn-outline:hover { background-color: var(--white); color: var(--primary-color); }
+        section { max-width: 1000px; margin: 4rem auto; padding: 0 2rem; }
+        h2 { color: var(--primary-color); font-size: 1.8rem; margin-bottom: 2rem; text-align: center; position: relative; }
         h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background-color: var(--accent-color);
-            margin: 10px auto 0;
-            border-radius: 2px;
+            content: ''; display: block; width: 60px; height: 4px;
+            background-color: var(--accent-color); margin: 10px auto 0; border-radius: 2px;
         }
-
-        /* Education & Training */
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
+        .education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-left: 5px solid var(--primary-color);
+            background: var(--white); padding: 2rem; border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 5px solid var(--primary-color);
         }
-
-        .card h3 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .card .year {
-            color: var(--accent-color);
-            font-weight: bold;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        /* Timeline for Experience */
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-        }
-
+        .card h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+        .card .year { color: var(--accent-color); font-weight: bold; display: block; margin-bottom: 0.5rem; }
+        .timeline { position: relative; padding-left: 30px; }
         .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background-color: var(--secondary-color);
-            border-radius: 3px;
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px; background-color: var(--secondary-color); border-radius: 3px;
         }
-
         .timeline-item {
-            position: relative;
-            margin-bottom: 2rem;
-            background: var(--white);
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative; margin-bottom: 2rem; background: var(--white);
+            padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
-
         .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -36px;
-            top: 20px;
-            width: 14px;
-            height: 14px;
-            background-color: var(--primary-color);
-            border-radius: 50%;
-            border: 3px solid var(--white);
+            content: ''; position: absolute; left: -36px; top: 20px;
+            width: 14px; height: 14px; background-color: var(--primary-color);
+            border-radius: 50%; border: 3px solid var(--white);
         }
-
-        .timeline-item .period {
-            color: var(--accent-color);
-            font-weight: bold;
-            font-size: 0.95rem;
-        }
-
-        .timeline-item h3 {
-            color: var(--primary-color);
-            margin: 0.5rem 0;
-        }
-
-        /* Contact Section */
-        .contact-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
+        .timeline-item .period { color: var(--accent-color); font-weight: bold; font-size: 0.9rem; }
+        .timeline-item h3 { color: var(--primary-color); margin: 0.5rem 0; }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: start; }
         .contact-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
+            background: var(--white); padding: 2rem; border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;
         }
-
-        .contact-card h3 {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
+        .contact-card h3 { color: var(--primary-color); margin-bottom: 1.5rem; }
+        .contact-item { margin-bottom: 1.5rem; font-size: 1rem; }
+        .contact-item strong { display: block; color: var(--text-color); margin-bottom: 0.3rem; }
+        .clinic-image {
+            width: 100%; max-width: 400px; height: auto; border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 1rem;
         }
-
-        .contact-item {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        .contact-item strong {
-            display: block;
-            color: var(--text-color);
-            margin-bottom: 0.3rem;
-        }
-
-        .phone-link {
-            color: var(--primary-color);
-            text-decoration: none;
-            font-size: 1.3rem;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .phone-link:hover {
-            color: var(--accent-color);
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--primary-color);
-            color: var(--white);
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-
-        /* Mobile Responsive */
+        .phone-link { color: var(--primary-color); text-decoration: none; font-size: 1.2rem; font-weight: bold; }
+        .phone-link:hover { color: var(--accent-color); }
+        footer { background-color: var(--primary-color); color: var(--white); text-align: center; padding: 2rem; margin-top: 4rem; }
         @media (max-width: 768px) {
-            .nav-links {
-                display: none; /* Can be enhanced with a hamburger menu */
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .btn-outline {
-                margin-left: 0;
-                margin-top: 1rem;
-            }
+            .hero-container { flex-direction: column-reverse; text-align: center; }
+            .hero-image { flex: 0 0 auto; }
+            .hero-image img { width: 200px; height: 200px; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .btn { display: block; width: 100%; margin: 10px 0; text-align: center; }
         }
     </style>
 </head>
 <body>
-
-    <!-- Header -->
     <header>
         <nav>
-            <a href="#" class="logo">Դոկտոր [Անուն Ազգանուն]</a>
+            <a href="#" class="logo" data-i18n="logo">Դոկտոր Սյուզաննա Մխիթարյան</a>
             <ul class="nav-links">
-                <li><a href="#about">Մասին</a></li>
-                <li><a href="#experience">Փորձ</a></li>
-                <li><a href="#contact">Կապ</a></li>
+                <li><a href="#about" data-i18n="nav_about">Մասին</a></li>
+                <li><a href="#experience" data-i18n="nav_experience">Փորձ</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Կապ</a></li>
+                <li>
+                    <select class="lang-switch" id="langSwitcher" onchange="changeLanguage(this.value)">
+                        <option value="hy">🇦🇲 HY</option>
+                        <option value="en">🇬🇧 EN</option>
+                        <option value="ru">🇷🇺 RU</option>
+                    </select>
+                </li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero">
-        <h1>Մանկաբույժ Դոկտոր [Անուն Ազգանուն]</h1>
-        <p>Մասնագիտական և հոգատար մոտեցում Ձեր երեխայի առողջությանը<br>Ուիգմոր կանանց և երեխաների հիվանդանոց</p>
-        <div>
-            <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmf5ftoih0002lwmijvnpvfwb&doctor=cmg91o1r4001zlwecelg46cde&step=doctor" class="btn" target="_blank">Գրանցվել ընդունելության</a>
-            <a href="tel:+3741234567" class="btn btn-outline">Զանգահարել</a>
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1 data-i18n="hero_title">Մանկաբույժ Սյուզաննա Մխիթարյան</h1>
+                <p data-i18n="hero_desc">Մասնագիտական և հոգատար մոտեցում Ձեր երեխայի առողջությանը Ուիգմոր կանանց և երեխաների հիվանդանոցում:</p>
+                <div>
+                    <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmf5ftoih0002lwmijvnpvfwb&doctor=cmg91o1r4001zlwecelg46cde&step=doctor" class="btn" target="_blank" data-i18n="btn_book">Գրանցվել ընդունելության</a>
+                    <a href="tel:+3741234567" class="btn btn-outline" data-i18n="btn_call">Զանգահարել</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- ՆԿԱՐ 1: Փոխարինեք src-ը բժշկի լուսանկարով, օրինակ՝ doctor.jpg -->
+                <img src="https://placehold.co/400x400/e0f2fe/0056b3?text=Suzanna+Mkhitaryan" alt="Dr. Suzanna Mkhitaryan" id="doctorImg">
+            </div>
         </div>
     </section>
 
-    <!-- Education Section -->
     <section id="about">
-        <h2>Կրթություն և Վերապատրաստում</h2>
+        <h2 data-i18n="sec_edu">Կրթություն և Վերապատրաստում</h2>
         <div class="education-grid">
             <div class="card">
-                <h3>Բարձրագույն Կրթություն</h3>
-                <span class="year">Երևանի պետական բժշկական համալսարան</span>
-                <p>Բժշկական գիտությունների բակալավր/մագիստրոս</p>
+                <h3 data-i18n="edu_higher">Բարձրագույն Կրթություն</h3>
+                <span class="year" data-i18n="edu_uni">Երևանի պետական բժշկական համալսարան</span>
+                <p data-i18n="edu_degree">Բժշկական գիտությունների բակալավր/մագիստրոս</p>
             </div>
             <div class="card">
-                <h3>Վերապատրաստում</h3>
+                <h3 data-i18n="edu_training">Վերապատրաստում</h3>
                 <span class="year">2007</span>
-                <p>«Ընտանեկան բժշկություն», ԱԱԻ (Առողջապահության ազգային ինստիտուտ)</p>
+                <p data-i18n="edu_cert">«Ընտանեկան բժշկություն», ԱԱԻ</p>
             </div>
         </div>
     </section>
 
-    <!-- Professional Experience Section -->
     <section id="experience">
-        <h2>Մասնագիտական Գործունեություն</h2>
+        <h2 data-i18n="sec_exp">Մասնագիտական Գործունեություն</h2>
         <div class="timeline">
             <div class="timeline-item">
-                <span class="period">2025 - առ այսօր</span>
-                <h3>Խորհրդատու</h3>
-                <p>Ուիգմոր Ընտանիքի Առողջության Կենտրոն</p>
+                <span class="period">2025 - <span data-i18n="till_now">առ այսօր</span></span>
+                <h3 data-i18n="job_1_title">Խորհրդատու</h3>
+                <p data-i18n="job_1_place">Ուիգմոր Ընտանիքի Առողջության Կենտրոն</p>
             </div>
             <div class="timeline-item">
-                <span class="period">2022 - առ այսօր</span>
-                <h3>Մանկաբույժ</h3>
-                <p>Ուիգմոր կանանց և երեխաների հիվանդանոց</p>
+                <span class="period">2022 - <span data-i18n="till_now">առ այսօր</span></span>
+                <h3 data-i18n="job_2_title">Մանկաբույժ</h3>
+                <p data-i18n="job_2_place">Ուիգմոր կանանց և երեխաների հիվանդանոց</p>
             </div>
             <div class="timeline-item">
                 <span class="period">2021 - 2023</span>
-                <h3>Մանկաբույժ</h3>
-                <p>«Ուիգմոր Քլինիք»</p>
+                <h3 data-i18n="job_3_title">Մանկաբույժ</h3>
+                <p data-i18n="job_3_place">«Ուիգմոր Քլինիք»</p>
             </div>
             <div class="timeline-item">
                 <span class="period">2011 - 2022</span>
-                <h3>Մանկաբույժ</h3>
-                <p>«Արաբկիր» Բժշկական Կենտրոն</p>
+                <h3 data-i18n="job_4_title">Մանկաբույժ</h3>
+                <p data-i18n="job_4_place">«Արաբկիր» Բժշկական Կենտրոն</p>
             </div>
             <div class="timeline-item">
                 <span class="period">2002 - 2011</span>
-                <h3>Տեղամասային Մանկաբույժ</h3>
-                <p>«Արաբկիր» մանկական պոլիկլինիկա</p>
+                <h3 data-i18n="job_5_title">Տեղամասային Մանկաբույժ</h3>
+                <p data-i18n="job_5_place">«Արաբկիր» մանկական պոլիկլինիկա</p>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact">
-        <h2>Կապ և Հասցեներ</h2>
+        <h2 data-i18n="sec_contact">Կապ և Հասցեներ</h2>
         <div class="contact-container">
             <div class="contact-card">
-                <h3>Աշխատավայր</h3>
+                <h3 data-i18n="contact_workplace">Աշխատավայր</h3>
                 <div class="contact-item">
-                    <strong>Մասնագիտություն</strong>
-                    Մանկաբույժ, Ուիգմոր կանանց և երեխաների հիվանդանոց
+                    <strong data-i18n="contact_specialty">Մասնագիտություն</strong>
+                    <span data-i18n="contact_specialty_val">Մանկաբույժ, Ուիգմոր կանանց և երեխաների հիվանդանոց</span>
                 </div>
                 <div class="contact-item">
-                    <strong>Հասցե 1</strong>
-                    Ներսիսյան 10/7, Երևան, Հայաստան
+                    <strong data-i18n="contact_address">Հասցե 1</strong>
+                    <span data-i18n="address_1">Ներսիսյան 10/7, Երևան, Հայաստան</span>
                 </div>
                 <div class="contact-item">
-                    <strong>Հասցե 2</strong>
-                    Արցախի 17/9, Երևան, Հայաստան
+                    <strong data-i18n="contact_address">Հասցե 2</strong>
+                    <span data-i18n="address_2">Արցախի 17/9, Երևան, Հայաստան</span>
                 </div>
             </div>
-            
             <div class="contact-card">
-                <h3>Կապվեք մեզ հետ</h3>
+                <h3 data-i18n="contact_reach">Կապվեք մեզ հետ</h3>
                 <div class="contact-item">
-                    <strong>Հեռախոս</strong>
-                    <a href="tel:+3741234567" class="phone-link">
-                        📞 +374 12 345 67
-                    </a>
-                    <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">(Սեղմեք զանգահարելու համար)</p>
+                    <strong data-i18n="contact_phone">Հեռախոս</strong>
+                    <a href="tel:+3741234567" class="phone-link">📞 +374 12 345 67</a>
                 </div>
-                <div style="margin-top: 2rem;">
-                    <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmf5ftoih0002lwmijvnpvfwb&doctor=cmg91o1r4001zlwecelg46cde&step=doctor" class="btn" target="_blank" style="width: 100%; text-align: center;">
-                        Գրանցվել այցի համար
-                    </a>
+                <div style="margin-top: 1.5rem;">
+                    <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmf5ftoih0002lwmijvnpvfwb&doctor=cmg91o1r4001zlwecelg46cde&step=doctor" class="btn" target="_blank" data-i18n="btn_book" style="width: 100%; text-align: center;">Գրանցվել այցի համար</a>
                 </div>
+                <!-- ՆԿԱՐ 2: Փոխարինեք src-ը կլինիկայի լուսանկարով, օրինակ՝ clinic.jpg -->
+                <img src="https://placehold.co/600x300/e0f2fe/0056b3?text=Wigmore+Clinic" alt="Wigmore Clinic" class="clinic-image" id="clinicImg">
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Մանկաբույժ Դոկտոր [Անուն Ազգանուն]. Բոլոր իրավունքները պաշտպանված են:</p>
-        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Ուիգմոր Կանանց և Երեխաների Հիվանդանոց</p>
+        <p>&copy; 2026 <span data-i18n="footer_name">Սյուզաննա Մխիթարյան | Մանկաբույժ</span>. <span data-i18n="footer_rights">Բոլոր իրավունքները պաշտպանված են:</span></p>
     </footer>
 
+    <script>
+        const translations = {
+            hy: {
+                logo: "Դոկտոր Սյուզաննա Մխիթարյան",
+                nav_about: "Մասին", nav_experience: "Փորձ", nav_contact: "Կապ",
+                hero_title: "Մանկաբույժ Սյուզաննա Մխիթարյան",
+                hero_desc: "Մասնագիտական և հոգատար մոտեցում Ձեր երեխայի առողջությանը Ուիգմոր կանանց և երեխաների հիվանդանոցում:",
+                btn_book: "Գրանցվել ընդունելության", btn_call: "Զանգահարել",
+                sec_edu: "Կրթություն և Վերապատրաստում",
+                edu_higher: "Բարձրագույն Կրթություն",
+                edu_uni: "Երևանի պետական բժշկական համալսարան",
+                edu_degree: "Բժշկական գիտությունների բակալավր/մագիստրոս",
+                edu_training: "Վերապատրաստում",
+                edu_cert: "«Ընտանեկան բժշկություն», ԱԱԻ",
+                sec_exp: "Մասնագիտական Գործունեություն", till_now: "առ այսօր",
+                job_1_title: "Խորհրդատու", job_1_place: "Ուիգմոր Ընտանիքի Առողջության Կենտրոն",
+                job_2_title: "Մանկաբույժ", job_2_place: "Ուիգմոր կանանց և երեխաների հիվանդանոց",
+                job_3_title: "Մանկաբույժ", job_3_place: "«Ուիգմոր Քլինիք»",
+                job_4_title: "Մանկաբույժ", job_4_place: "«Արաբկիր» Բժշկական Կենտրոն",
+                job_5_title: "Տեղամասային Մանկաբույժ", job_5_place: "«Արաբկիր» մանկական պոլիկլինիկա",
+                sec_contact: "Կապ և Հասցեներ", contact_workplace: "Աշխատավայր",
+                contact_specialty: "Մասնագիտություն",
+                contact_specialty_val: "Մանկաբույժ, Ուիգմոր կանանց և երեխաների հիվանդանոց",
+                contact_address: "Հասցե",
+                address_1: "Ներսիսյան 10/7, Երևան, Հայաստան",
+                address_2: "Արցախի 17/9, Երևան, Հայաստան",
+                contact_reach: "Կապվեք մեզ հետ", contact_phone: "Հեռախոս",
+                footer_name: "Սյուզաննա Մխիթարյան | Մանկաբույժ",
+                footer_rights: "Բոլոր իրավունքները պաշտպանված են:"
+            },
+            en: {
+                logo: "Dr. Suzanna Mkhitaryan",
+                nav_about: "About", nav_experience: "Experience", nav_contact: "Contact",
+                hero_title: "Pediatrician Suzanna Mkhitaryan",
+                hero_desc: "Professional and caring approach to your child's health at Wigmore Women's and Children's Hospital.",
+                btn_book: "Book an Appointment", btn_call: "Call Now",
+                sec_edu: "Education & Training",
+                edu_higher: "Higher Education",
+                edu_uni: "Yerevan State Medical University",
+                edu_degree: "Bachelor/Master of Medical Sciences",
+                edu_training: "Advanced Training",
+                edu_cert: "\"Family Medicine\", National Institute of Health (2007)",
+                sec_exp: "Professional Experience", till_now: "present",
+                job_1_title: "Consultant", job_1_place: "Wigmore Family Health Center",
+                job_2_title: "Pediatrician", job_2_place: "Wigmore Women's and Children's Hospital",
+                job_3_title: "Pediatrician", job_3_place: "Wigmore Clinic",
+                job_4_title: "Pediatrician", job_4_place: "Arabkir Medical Center",
+                job_5_title: "District Pediatrician", job_5_place: "Arabkir Children's Polyclinic",
+                sec_contact: "Contact & Locations", contact_workplace: "Workplace",
+                contact_specialty: "Specialty",
+                contact_specialty_val: "Pediatrician, Wigmore Women's and Children's Hospital",
+                contact_address: "Address",
+                address_1: "Nersissian St. 10/7, Yerevan, Armenia",
+                address_2: "Artsakh St. 17/9, Yerevan, Armenia",
+                contact_reach: "Reach Us", contact_phone: "Phone",
+                footer_name: "Suzanna Mkhitaryan | Pediatrician",
+                footer_rights: "All rights reserved."
+            },
+            ru: {
+                logo: "Доктор Сюзанна Мхитарян",
+                nav_about: "Обо мне", nav_experience: "Опыт", nav_contact: "Контакты",
+                hero_title: "Врач-педиатр Сюзанна Мхитарян",
+                hero_desc: "Профессиональный и заботливый подход к здоровью вашего ребенка в больнице «Уигмор» для женщин и детей.",
+                btn_book: "Записаться на приём", btn_call: "Позвонить",
+                sec_edu: "Образование и Повышение квалификации",
+                edu_higher: "Высшее образование",
+                edu_uni: "Ереванский государственный медицинский университет",
+                edu_degree: "Бакалавр/Магистр медицинских наук",
+                edu_training: "Повышение квалификации",
+                edu_cert: "\"Семейная медицина\", НИЗ (2007)",
+                sec_exp: "Профессиональная деятельность", till_now: "по настоящее время",
+                job_1_title: "Консультант", job_1_place: "Центр семейного здоровья «Уигмор»",
+                job_2_title: "Врач-педиатр", job_2_place: "Больница для женщин и детей «Уигмор»",
+                job_3_title: "Врач-педиатր", job_3_place: "Клиника «Уигмор»",
+                job_4_title: "Врач-педиатр", job_4_place: "Медицинский центр «Арабкир»",
+                job_5_title: "Участковый педиатр", job_5_place: "Детская поликлиника «Арабкир»",
+                sec_contact: "Контакты и Адреса", contact_workplace: "Место работы",
+                contact_specialty: "Специальность",
+                contact_specialty_val: "Врач-педиатр, Больница для женщин и детей «Уигмор»",
+                contact_address: "Адрес",
+                address_1: "ул. Нерсисяна 10/7, Ереван, Армения",
+                address_2: "ул. Арцаха 17/9, Ереван, Армения",
+                contact_reach: "Свяжитесь с нами", contact_phone: "Телефон",
+                footer_name: "Сюзанна Мхитарян | Педиатр",
+                footer_rights: "Все права защищены."
+            }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('preferredLang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.getElementById('langSwitcher').value = lang;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'hy';
+            changeLanguage(savedLang);
+        });
+    </script>
 </body>
 </html>
